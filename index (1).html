@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>সিঙ্গেল পেজ ভিডিও ওয়েবসাইট</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ব্যানার স্টাইল */
+    .banner, .bottom-banner {
+      width: 100%;
+      min-height: 50px; /* এড হাইট অনুযায়ী */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f0f0f0;
+      flex-shrink: 0;
+    }
+
+    /* ভিডিও কন্টেইনার */
+    .video-container {
+      flex: 1;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* এড iframe কেন্দ্র করার জন্য */
+    .banner iframe, .bottom-banner iframe {
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- উপরের ব্যানার -->
+  <div class="banner">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '9f39d321fa1991e3e4ae4b925db1cf44',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/9f39d321fa1991e3e4ae4b925db1cf44/invoke.js"></script>
+  </div>
+
+  <!-- ভিডিও -->
+  <div class="video-container">
+    <iframe id="yt-video"
+      src="https://www.youtube.com/embed/Ak3JBt3K4E4?controls=1&enablejsapi=1"
+      allow="fullscreen">
+    </iframe>
+  </div>
+
+  <!-- নিচের ব্যানার -->
+  <div class="bottom-banner">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '9f39d321fa1991e3e4ae4b925db1cf44',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/9f39d321fa1991e3e4ae4b925db1cf44/invoke.js"></script>
+  </div>
+
+  <script>
+    // ইউজার ট্যাপে ভিডিও প্লে হবে
+    const iframe = document.getElementById('yt-video');
+    const playerUrl = iframe.src;
+
+    document.querySelector('.video-container').addEventListener('click', () => {
+      iframe.src = playerUrl + "&autoplay=1";
+    });
+  </script>
+
+</body>
+</html>
